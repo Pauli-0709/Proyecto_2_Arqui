@@ -115,8 +115,7 @@ Proyecto_2_Arqui/
 
 Por otra parte, la carpeta [configs/](configs/README.md) documenta las distintas configuraciones de E1, E2 y E3. Asimismos, los scripts de ejecucion
 individual y barrido estan en la ruta `scripts/`. A su vez, la carpeta [report/](report/README.md) incluye los aportes de [E1](report/e1.md),
-[E2](report/e2.md), [E3](report/e3.md) y [E4](report/e4.md) para el informe grupal.
-
+[E2](report/e2.md), [E3](report/e3.md), [E4](report/e4.md), [E5](report/e5.md) y [E6](report/e6.md) para el informe grupal.
 Archivos del entorno Docker y sus pruebas:
 
 | Ruta | Función |
