@@ -398,6 +398,19 @@ de interes. Asimismo, para poder calcular `e2_ocupacion.csv`, se reutiliza las d
 Estos archivos CSV quedan en la ruta `results/e2/summary/`. De la misma manera, los graficos `e2_ipc.png` y `e2_ocupacion.png` quedan en la ruta
 `results/e2/figures/`. Finalmente, el mensaje en pantalla de `REPRODUCCION_E2_OK` confirma que el proceso termino correctamente.
 
+**Regenerar el experimento E2 desde cero (opcional)**
+
+Desde la raiz del repositorio en Ubuntu, ejecutar:
+
+```bash
+bash scripts/arm_env.sh bash scripts/regenerar_e2_desde_cero.sh
+```
+
+Este script en especifico vuelve a ejecutar las 24 configuraciones en el simulador gem5 y toma nuevas muestras de ocupacion de la IQ y del ROB. 
+Asimismo, las distintas simulaciones y las muestras se generan desde cero, sin reutilizar las pruebas ya antes publicadas en el repositorio. 
+A su vez, los 2 archivos CSV y los 2 graficos quedan en la ruta `.local/e2_desde_cero.XXXXXX/results/e2/`. Finalmente, el mensaje en pantalla de
+`E2_DESDE_CERO_OK` muestra que se realizo correcto y la ruta de la ejecucion.
+
 #### E3: extensiones vectoriales SVE
 
 Responsable: Steven Loaiza

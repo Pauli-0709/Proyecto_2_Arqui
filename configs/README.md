@@ -74,6 +74,9 @@ verifica las 24 corridas cuando ya estan publicadas y ejecuta las configuracione
 y los 2 graficos. A su vez, el resumen correspondiente de ocupacion de IQ y de ROB usa las muestras guardadas en la ruta `results/e2/ocupacion/`. Por ultimo, el
 [analisis de E2](../docs/experimento_superescalar.md) explica los diversos resultados y el alcance de esa ventana de medicion en especifico.
 
+Por otra parte para ejecutar todas las simulaciones desde el inicio y poder medir de nuevo la ocupacion, usar la
+[regeneracion opcional de E2 desde cero](../docs/experimento_superescalar.md#regeneracion-opcional-de-e2-desde-cero).
+
 ## Configuracion implementada para E3
 
 Responsable: Steven Loaiza

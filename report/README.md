@@ -19,8 +19,8 @@ conservaran en la siguiente ruta: scripts/.
 - [E1. Linea base de un nucleo](e1.md). El texto incluye la comparacion de los 3 modelos/configuraciones, sus respectivas evidencias y el comando de reproduccion
 del experimento.
 
-- [E2. Arquitectura superescalar](e2.md). El texto incluye el IPC, la ocupacion del IQ y del ROB, ademas de los fallos de prediccion y el aporte de
-E2.
+- [E2. Arquitectura superescalar](e2.md). Incluye el IPC, la ocupacion de la IQ y del ROB, los diversos fallos de prediccion, el aporte a E6 y la opcion de regenerar
+el experimento desde el inicio.
 
 - [E3. Multiplicacion de matrices con SVE](e3.md). Este archivo incluyen la comparacion con el GEMM escalar, ademas de los resultados principales y
 el enlace al grafico.

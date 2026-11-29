@@ -112,6 +112,36 @@ evidencias existentes en el repositorio (pruebas ya realizadas).
 Finalmente, para repetir una corrida se debe conservar primero su carpeta fuera de la carpte results/e2/ y volver a ejecutar el bloque 
 correspondiente que asi se requiera.
 
+## Regenerar los archivos CSV y las figuras correspondientes con las corridas publicadas
+
+Desde la raiz del repositorio en Ubuntu, ejecutar:
+
+```bash
+bash scripts/arm_env.sh bash scripts/reproducir_e2.sh
+```
+
+Este script en particular verifica las 24 corridas publicadas y lee sus respectivops archivos `stats.txt` para poder regenerar el CSV de rendimiento.
+A su vez, este script tambien usa las muestras de IQ y ROB guardadas en la ruta `results/e2/ocupacion/` para poder regenerar el archivo CSV de ocupacion.
+Es importante mencionar que si falta la carpeta de alguna configuracion, ejecuta esa corrida en el simulador gem5.
+
+De la misma manera, los archivos CSV quedan en la ruta `results/e2/summary/` y las figuras respectiva en la ruta `results/e2/figures/`. Finalmente, el
+mensaje en pantalla de `REPRODUCCION_E2_OK` confirma que el proceso termino correctamente.
+
+## Regeneracion opcional del experimento E2 desde cero
+
+Desde la raiz del repositorio en Ubuntu, ejecutar:
+
+```bash
+bash scripts/arm_env.sh bash scripts/regenerar_e2_desde_cero.sh
+```
+
+Es importante mencionar, que cada ejecucion crea una carpeta nueva. Primero se corren las 12 configuraciones para un tamano de N=64 y las
+12 para un tamano de N=128. Continuamente se repite cada configuracion para poder medir la ocupacion de la IQ y del ROB en los 1024 ciclos
+centrales de la region de interes. En total se van a realizar las 48 ejecuciones de gem5 y todas sus mediciones se generan de nuevo.
+
+Finalmente, la ruta de donde se almacena se imprime al terminar con el mensaje en pantalla de `E2_DESDE_CERO_OK`. Dentro de esa ruta,
+`summary/` contiene `e2_metricas.csv` y `e2_ocupacion.csv`, y `figures/` contiene `e2_ipc.png` y `e2_ocupacion.png`.
+
 ## Estado de validacion
 
 La configuracion fue validada con GEMM, teniendo en cuenta un N=16, un ancho 2 y un ROB de 64 entradas.
