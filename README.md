@@ -63,9 +63,9 @@ es importante indicar que las guías detalladas permanecen en docs/ y en los doc
 | Rol | Responsabilidad técnica | Archivos y evidencias principales |
 | --- | --- | --- |
 | **Paulina Camacho** | Organizar el Git o GitHub, tambien el preparar el simulador gem5 ARM, poder establecer el entorno comun y liderar el experimento **E2**. Asimsimo, debe participar en los experimentos E1 y E6. | [Entorno Docker](docker/), [pruebas de ARM](results/environment/), [resultados de E2](results/e2/), [analisis tecnico](docs/experimento_superescalar.md) y [aporte al informe](report/e2.md). |
-| **Steven Loaiza** | Desarrollar/validar los benchmarks, automatizar simulaciones y liderar **E3 (SVE)**. Facilitar programas a C y D; participar en E1 y E6. |  |
+| **Steven Loaiza** | Desarrollar/validar los benchmarks, automatizar simulaciones y liderar **E3 (SVE)**. Facilitar programas a C y D; participar en E1 y E6. | [Resultados E1](results/e1/), [resultados E3](results/e3/) y [validaciones](results/validation/). |
 | **Sary Vargas** | Liderar **E4**, evaluar 1, 2, 4 y 8 nucleos, calcular la eficiencia y estimar la fracción serial con Amdahl. Coordinar el avance de resultados de E6. | [Script de reproducción](scripts/reproducir_e4.sh), [resultados oficiales](results/e4/), [comparación i-k-j](results/e4_comparacion/) y [aporte al informe](report/e4.md). |
-| **Tomas Campos** | Liderar **E5**, comparar protocolos de coherencia y cuantificar el falso compartido, con y sin relleno. |  |
+| **Tomas Campos** | Liderar **E5**, comparar protocolos de coherencia y cuantificar el falso compartido, con y sin relleno. | [Resultados E5](results/e5/), [script de reproduccion](scripts/reproducir_e5.sh) e [informe E5](report/e5.md). |
 
 Paulina Camacho y Steven Loaiza realizaron el experimento E1 en conjunto. Ademas, Sary Vargas y Tomas Campos estan a cargo del experimento E6.
 
@@ -151,8 +151,11 @@ En segundo lugar, instalar Git si hace falta:
 
 ```bash
 sudo apt update
-sudo apt install -y git
+sudo apt install -y git python3 python3-matplotlib
 ```
+
+El Python 3 y el Matplotlib se instalan en Ubuntu porque el script del experimento E4 genera graficos fuera del Docker.
+A su vez, el script general tambien comprueba ese requisito.
 
 #### 6.2. Clonar el repositorio
 
@@ -620,10 +623,23 @@ De la misma manera, desde la raiz del repositorio en Ubuntu, con la imagen Docke
 bash scripts/arm_env.sh bash scripts/reproducir_e5.sh
 ```
 
-Por otra parte, cada ejecucion genera las corridas en una carpeta nueva `.local/e5.*`. A su vez, la ruta final aparece como `SALIDA_E5`. De la misma forma, la carpeta
-`summary/` contiene los 3 archivos CSV y el resumen, y `figures/` contiene los 4 graficos correspondientes al experimento.
+Por otra parte, cada ejecucion genera las corridas en una carpeta nueva `.local/e5.*`. A su vez, la ruta final aparece como `SALIDA_E5`. Resultados publicados: [56 corridas](results/e5/), [CSV de coherencia](results/e5/summary/e5_coherencia.csv) y [graficos](results/e5/figures/).
+De la misma forma, la carpeta `summary/` contiene los 3 archivos CSV y el resumen, y `figures/` contiene los 4 graficos correspondientes al experimento.
 
 - [Explicacion de la coherencia y el falso compartido](report/e5.md)
+
+#### E6. Integracion y propuesta bajo presupuesto
+
+Desde la raiz del repositorio en Ubuntu, ejecutarel siguiente comando:
+
+```bash
+bash scripts/arm_env.sh bash scripts/reproducir_e6.sh
+```
+
+Este script en especifico reutiliza las corridas validadas y el mismo ejecuta las que falten. A su vez, genera los archivos CSV y los graficos para N=128 y N=256, y el
+analisis con presupuesto de 16 unidades. Al finalizar muestra en pantalla el mensaje de `REPRODUCCION_E6_OK`.
+
+Los resultados se pueden consultar en [results/e6/](results/e6/) y el analisis en [report/e6.md](report/e6.md).
 
 ### 9) Resultados y reproducibilidad
 
@@ -757,4 +773,4 @@ documentacion de los mismo. Antes de subir cambios se debe revisar la lista de l
 - E1: 6 corridas validadas, el archivo CSV, el grafico correspondiente, el analisis y la reproduccion del experimento con un solo comando.
 - E4 completado: 8 corridas oficiales y 8 corridas de la variante `i-k-j` validadas y publicadas en el repositorio, con el archivo CSV, los graficos correspondientes, el ajuste de Amdahl y [análisis de resultados](report/e4.md).
 - E5: el script permite ejecutar el barrido de las 56 corridas y poder generar los archivos CSV, los diversos graficos y el resumen correspondiente con un solo comando.
-- Pendiente: instrucciones de ejecucion de E6.
+- E6: 24 corridas publicadas, correspondientes a 12 configuraciones para N=128 y N=256. La seccion 8 indica como reproducir el experimento.
