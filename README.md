@@ -627,6 +627,33 @@ Por otra parte, cada ejecucion genera las corridas en una carpeta nueva `.local/
 
 ### 9) Resultados y reproducibilidad
 
+#### Reproduccion opcional de E1 a E6 con un solo comando
+
+Desde la raiz del repositorio en Ubuntu, con el Docker, la imagen del proyecto instalada y el Python 3 con Matplotlib instalados,
+se puede ejecuta el siguiente comando para reproducir los 6 experimentos con un solo comando:
+
+```bash
+bash scripts/reproducir_todo.sh
+```
+
+Asimismo este script en particular ejecuta los 6 experimentos en orden. En el modo normal, vuelve a simular los experimento E1 y E5
+y aprovecha las corridas guardadas de los experimentos E2, E3, E4 y E6 para regenerar sus archivos CSV y sus graficos.
+
+Por otra parte, para repetir las simulaciones de los 6 experimentos desde el inicio sin reutilizar ninguna corrida, se debe ejecutar
+el siguiente comando:
+
+```bash
+bash scripts/reproducir_todo.sh --desde-cero
+```
+
+Tambien se puede agregar la configuracion `--n1024` para poder incluir N=1024 en el analisis de sensibilidad del experimento E6. 
+Nota: esa simulacion en especifico puede tardar mucho tiempo.
+
+Por otra parte, cada ejecucion guarda sus archivos en una carpeta nueva bajo la ruta `.local/reproduccion.*`. Ademas, se puede consultar
+`resumen.tsv` para ver el estado y la duracion de ejecucion de cada experimento, y los archivos `E1.log` a `E6.log` para revisar el detalle.
+Finalmente, si los 6 terminan correctamente, el script muestra en pantalla el mensaje `REPRODUCCION_GENERAL_OK EXPERIMENTOS=6`.
+
+------------------------------------------------------------------------------------------------------------------
 En primer lugar, el barrido E2 conserva una carpeta por configuracion. Asimismo, cada carpeta incluye lo siguiente:
 
 - stats.txt: estadisticas generadas por gem5.
