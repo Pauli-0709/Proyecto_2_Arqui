@@ -2,7 +2,7 @@
 
 **Proyecto:** Arquitecturas paralelas para la multiplicacion de matrices en el simulador gem5.
 **Responsabilidad:** Mi responsabilidad general fue el de preparar el entorno ARM del grupo de trabajo y liderar el experimento E2.
-**Registro actualizado al:** 21 de noviembre de 2026.
+**Registro actualizado al:** 29 de noviembre de 2026.
 
 ## Semana 1 - Del 2 al 8 de noviembre
 
@@ -74,7 +74,40 @@
 - **Resultado y aprendizaje:** para un tamano de un N=128 y un ROB de 64 entradas, pasar de ancho 4 a 8 cambio el IPC de 1.033379 a 1.033452. Asimismo, en la ventana central el ROB tuvo una ocupacion media de un 94.16 % y un 94.65 % respectivamente para cada uno de ellas. Asimismo, aprendi a explicar por separado lo que observe y analisis. A su vez, estos datos sirven para proponer candidatos para el experimento E6, pero la eleccion final requiere medir su tiempo y costo puntualmente.
 - **Evidencia:** commits `008240a`, `f2f6603`, `52284f1` y `6cd87a1`. [Graficos](../results/e2/figures/) y [aporte al informe](../report/e2.md).
 
-## Semana 4 - Cierre pendiente
+## Semana 4 - Del 23 al 29 de noviembre
+
+### 23 de noviembre - Cierre de la linea base del experimento E1 con Steven
+
+- **Necesidad:** necesitaba entender como comparar los 3 modelos ARM usando la misma parte de la ejecucion.
+- **Estrategia y accion:** junto con el companero Steven, revise las corridas para un N=64 y un N=128 y compare los ciclos y el IPC de la region de interes.
+- **Tiempo estimado:** 1 hora aproximadamente.
+- **Resultado y aprendizaje:** quedaron 6 corridas como linea base. Aprendi a poder leer el IPC junto con los ciclos para poder explicar las diferencias entre los 3 modelos.
+- **Evidencia:** [Resultados y reproduccion de E1](../report/e1.md) y [plan del equipo](plan_equipo.md).
+
+### 29 de noviembre - Reproduccion del experimento E2
+
+- **Necesidad:** queria que otra persona pudiera repetir el experimento E2 desde el inicio y tambien que pudiera regenerar las figuras con las corridas publicadas.
+- **Estrategia y accion:** agregue el script para poder repetir el barrido y la medicion de ocupacion de IQ y ROB. A su vez, documente los 2 comandos en la guia y el reporte.
+- **Tiempo estimado:** 2 horas aproximadamente.
+- **Resultado y aprendizaje:** quedaron documentadas 2 formas de poder reproducir el experimento E2. Aprendi a distinguir la regeneracion del analisis de una nueva medicion de ocupacion en la ventana de 1024 ciclos.
+- **Evidencia:** [Script de E2 desde cero](../scripts/regenerar_e2_desde_cero.sh) y [guia actualizada](experimento_superescalar.md).
+
+### 29 de noviembre - Reproduccion general y actualizacion de la documentacion
+
+- **Necesidad:** necesitaba dejar un comando para poder ejecutar el flujo de reproduccion del experimento E1 al E6 y poder explicar que hace en cada modo.
+- **Estrategia y accion:** integre los scripts de cada experimento en un comando general y actualice el README con las instrucciones. Tambien complete las referencias de los experimentos E5 y E6 y actualice el plan del equipo.
+- **Tiempo estimado:** 2 horas y 30 minutos aproximadamente.
+- **Resultado y aprendizaje:** el modo normal vuelve a simular los experimentos E1 y E5 y aprovecha las corridas publicadas de los experimentos E2, E3, E4 y E6. A su vez, aprendi a identificar cuales son los resultados que se regeneran y cuales se vuelven a medir al usar `--desde-cero`.
+- **Evidencia:** [Script general](../scripts/reproducir_todo.sh), [instrucciones del README](../README.md#reproduccion-opcional-de-e1-a-e6-con-un-solo-comando) y [plan del equipo](plan_equipo.md).
+
+### 29 de noviembre - Revision de los analisis de los experimentos E3 y E5
+
+- **Necesidad:** necesitaba poder explicar las diferencias de rendimiento que se veian en las figuras de los experimentos E3 y E5.
+- **Estrategia y accion:** revise con el compa;ero Steven la caida del speedup del experimento E3 al cambiar la longitud vectorial. A su vez, para el experimento E5, compare los tiempos, las invalidaciones, los mensajes y la latencia de MESI y MOESI.
+- **Tiempo estimado:** 1 hora y 30 minutos.
+- **Resultado y aprendizaje:** en el experimento E3, para un N=128, el speedup bajo de 15.70x a 9.82x al pasar de VL=512 a VL=640. En el experimento E5, aprendi a leer las invalidaciones junto con el trafico y la latencia para interpretar las diferencias de tiempo.
+- **Evidencia:** [Reporte de E3](../report/e3.md) y [reporte de E5](../report/e5.md).
+
 
 
 ## Balance de las estrategias utilizadas
